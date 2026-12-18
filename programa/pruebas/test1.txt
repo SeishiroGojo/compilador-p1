@@ -1,0 +1,3 @@
+glob x
+loc hola
+123 3.14
