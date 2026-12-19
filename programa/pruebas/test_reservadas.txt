@@ -1,0 +1,6 @@
+glob loc gift navidad coal
+show get loop exit when end
+if elif else switch return break
+pot mod
+int float bool char string
+true false

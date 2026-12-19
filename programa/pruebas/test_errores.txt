@@ -1,0 +1,9 @@
+"hola sin cerrar
+''
+'ab'
+1.2.3
+5.
+.5
+9abc
+@
+x 3.14 y
