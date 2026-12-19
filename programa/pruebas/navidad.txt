@@ -1,0 +1,11 @@
+gift navidad ∈ ∋ ¿
+  loc int total ⊢ 2 + 3 » | suma
+  ¡ Se omiten @ y
+    "texto" !
+  if total >= 5 ¿
+    show ∈ "¡Feliz Navidad! 🎄" ∋ »
+  ? else ¿
+    show ∈ total ∋ »
+  ?
+  return total »
+?

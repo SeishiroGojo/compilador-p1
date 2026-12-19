@@ -1,0 +1,6 @@
+show @ ignorar 99
+loc x ⊢ 7
+¡ comentario ! # ignorar
+show "válido"
+  ¡ sin cierre
+show 123
