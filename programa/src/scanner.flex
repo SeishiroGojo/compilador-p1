@@ -13,9 +13,10 @@ import java.util.ArrayList;
 %column
 
 // estado para el modo panico
-%xstate PANICO
+%xstate PANICO, COMENTARIO
 
 %{
+  private int lineaInicio, columnaInicio;
   // aqui se guardan los errores, el Main los escribe en un archivo
   public ArrayList<String> errores = new ArrayList<>();
 
@@ -54,8 +55,8 @@ NUM_MAL        = {DIGITO}+ "." {DIGITO}+ ( "." {DIGITO}+ )+
                | "." {DIGITO}+
 ID_MAL         = {DIGITO}+ {LETRA} ( {LETRA} | {DIGITO} | "_" )*
 
-// ---------- macros (Andres) ----------
-// TODO Andres: comentarios, simbolos unicode, operadores
+
+
 
 %%
 
@@ -68,7 +69,7 @@ ID_MAL         = {DIGITO}+ {LETRA} ( {LETRA} | {DIGITO} | "_" )*
 }
 
 // espacios
-[ \t\r\n]+    { /* nada */ }
+[\u000B\u000C\u0085\u2028\u2029 \t\r\n]+    { /* nada */ }
 
 // palabras reservadas (Emerson), van antes del ID
 "glob"      { return token(sym.PR_GLOB); }
@@ -116,7 +117,48 @@ ID_MAL         = {DIGITO}+ {LETRA} ( {LETRA} | {DIGITO} | "_" )*
 {NUM_MAL}        { error("Numero mal formado"); }
 {ID_MAL}         { error("Identificador no puede empezar con digito"); }
 
-// TODO Andres: simbolos, operadores y comentarios van aqui, ANTES del punto de abajo
+"|" [^\r\n]*  { /* comentario de linea */ }
+"¡" {
+  lineaInicio = yyline + 1;
+  columnaInicio = yycolumn + 1;
+  yybegin(COMENTARIO);
+}
+<COMENTARIO> {
+  [^!]+  { /* incluso saltos de linea */ }
+  "!"    { yybegin(YYINITIAL); }
+  <<EOF>> {
+    errores.add("Error lexico (Comentario multilinea sin cerrar) en linea "
+        + lineaInicio + ", columna " + columnaInicio + ": ¡");
+    yybegin(YYINITIAL);
+    return new Symbol(sym.EOF);
+  }
+}
+
+"⊢"   { return token(sym.ASIGNA); }
+"∈"   { return token(sym.PAR_IZQ); }
+"∋"   { return token(sym.PAR_DER); }
+"∫"   { return token(sym.CORCH_IZQ); }
+"ʅ"   { return token(sym.CORCH_DER); }
+"¿"   { return token(sym.INTERROGA_IZQ); }
+"?"   { return token(sym.INTERROGA_DER); }
+"»"   { return token(sym.DOBLE_ANGULO); }
+"λ"   { return token(sym.LAMBDA); }
+"θ"   { return token(sym.THETA); }
+"Σ"   { return token(sym.SIGMA); }
+"+"   { return token(sym.SUMA); }
+"-"   { return token(sym.RESTA); }
+"*"   { return token(sym.MULT); }
+"/"   { return token(sym.DIV); }
+"<"   { return token(sym.MENOR); }
+">"   { return token(sym.MAYOR); }
+"<="   { return token(sym.MENOR_IGUAL); }
+">="   { return token(sym.MAYOR_IGUAL); }
+"=="   { return token(sym.IGUAL); }
+"!="   { return token(sym.DISTINTO); }
+"="   { return token(sym.IGUAL); }
+"≤"   { return token(sym.MENOR_IGUAL); }
+"≥"   { return token(sym.MAYOR_IGUAL); }
+"≠"   { return token(sym.DISTINTO); }
 
 // cualquier otra cosa es error (Andres), esta siempre de ultima
-.           { error("Caracter ilegal"); }
+[^]         { error("Caracter ilegal"); }

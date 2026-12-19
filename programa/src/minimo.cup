@@ -1,5 +1,5 @@
 // minimo.cup
-// Este .cup solo sirve para que CUP genere sym.java y la clase Symbol.
+// Este .cup solo sirve para que CUP genere sym.java y Parser.java (Symbol viene del runtime).
 // No hay analisis sintactico en este proyecto.
 // Se genera con: java -jar cup.jar -symbols sym -parser Parser minimo.cup
 
@@ -11,7 +11,7 @@ terminal PR_INT, PR_FLOAT, PR_BOOL, PR_CHAR, PR_STRING;
 terminal ID, LIT_ENTERO, LIT_FLOTANTE, LIT_BOOL, LIT_CHAR, LIT_STRING;
 
 // terminales de Andres
-// terminal ASIGNA, PAR_IZQ, PAR_DER, CORCH_IZQ, CORCH_DER, ... ;
+terminal ASIGNA, PAR_IZQ, PAR_DER, CORCH_IZQ, CORCH_DER, INTERROGA_IZQ, INTERROGA_DER, DOBLE_ANGULO, LAMBDA, THETA, SIGMA, SUMA, RESTA, MULT, DIV, MENOR, MAYOR, MENOR_IGUAL, MAYOR_IGUAL, IGUAL, DISTINTO;
 
 // gramatica vacia para que CUP no se queje
 non terminal programa;

@@ -6,38 +6,59 @@
 /** CUP generated class containing symbol constants. */
 public class sym {
   /* terminals */
-  public static final int PR_CHAR = 24;
-  public static final int PR_COAL = 6;
-  public static final int PR_LOOP = 9;
-  public static final int PR_NAVIDAD = 5;
-  public static final int PR_SHOW = 7;
-  public static final int LIT_CHAR = 30;
-  public static final int PR_FLOAT = 22;
-  public static final int PR_BREAK = 18;
-  public static final int PR_GET = 8;
-  public static final int ID = 26;
-  public static final int PR_MOD = 20;
-  public static final int LIT_FLOTANTE = 28;
-  public static final int PR_WHEN = 11;
-  public static final int PR_IF = 13;
-  public static final int LIT_STRING = 31;
+  public static final int PAR_DER = 34;
+  public static final int DISTINTO = 52;
   public static final int PR_INT = 21;
-  public static final int PR_ELIF = 14;
-  public static final int EOF = 0;
+  public static final int MULT = 45;
+  public static final int PR_BREAK = 18;
+  public static final int CORCH_IZQ = 35;
+  public static final int RESTA = 44;
+  public static final int PR_IF = 13;
+  public static final int SIGMA = 42;
   public static final int PR_RETURN = 17;
-  public static final int PR_SWITCH = 16;
-  public static final int PR_BOOL = 23;
-  public static final int PR_END = 12;
-  public static final int error = 1;
-  public static final int PR_POT = 19;
-  public static final int LIT_BOOL = 29;
-  public static final int PR_STRING = 25;
-  public static final int LIT_ENTERO = 27;
-  public static final int PR_GIFT = 4;
-  public static final int PR_EXIT = 10;
-  public static final int PR_LOC = 3;
-  public static final int PR_GLOB = 2;
+  public static final int PR_GET = 8;
   public static final int PR_ELSE = 15;
+  public static final int PR_FLOAT = 22;
+  public static final int IGUAL = 51;
+  public static final int PR_NAVIDAD = 5;
+  public static final int INTERROGA_DER = 38;
+  public static final int PR_SWITCH = 16;
+  public static final int DIV = 46;
+  public static final int PR_GLOB = 2;
+  public static final int SUMA = 43;
+  public static final int ASIGNA = 32;
+  public static final int PR_MOD = 20;
+  public static final int ID = 26;
+  public static final int THETA = 41;
+  public static final int PR_GIFT = 4;
+  public static final int EOF = 0;
+  public static final int PR_ELIF = 14;
+  public static final int LAMBDA = 40;
+  public static final int error = 1;
+  public static final int CORCH_DER = 36;
+  public static final int LIT_STRING = 31;
+  public static final int PR_LOC = 3;
+  public static final int PR_WHEN = 11;
+  public static final int PR_SHOW = 7;
+  public static final int MENOR = 47;
+  public static final int PR_STRING = 25;
+  public static final int LIT_CHAR = 30;
+  public static final int PAR_IZQ = 33;
+  public static final int PR_CHAR = 24;
+  public static final int MAYOR = 48;
+  public static final int PR_END = 12;
+  public static final int LIT_FLOTANTE = 28;
+  public static final int DOBLE_ANGULO = 39;
+  public static final int MAYOR_IGUAL = 50;
+  public static final int LIT_ENTERO = 27;
+  public static final int LIT_BOOL = 29;
+  public static final int PR_COAL = 6;
+  public static final int PR_BOOL = 23;
+  public static final int MENOR_IGUAL = 49;
+  public static final int PR_POT = 19;
+  public static final int INTERROGA_IZQ = 37;
+  public static final int PR_EXIT = 10;
+  public static final int PR_LOOP = 9;
   public static final String[] terminalNames = new String[] {
   "EOF",
   "error",
@@ -70,7 +91,28 @@ public class sym {
   "LIT_FLOTANTE",
   "LIT_BOOL",
   "LIT_CHAR",
-  "LIT_STRING"
+  "LIT_STRING",
+  "ASIGNA",
+  "PAR_IZQ",
+  "PAR_DER",
+  "CORCH_IZQ",
+  "CORCH_DER",
+  "INTERROGA_IZQ",
+  "INTERROGA_DER",
+  "DOBLE_ANGULO",
+  "LAMBDA",
+  "THETA",
+  "SIGMA",
+  "SUMA",
+  "RESTA",
+  "MULT",
+  "DIV",
+  "MENOR",
+  "MAYOR",
+  "MENOR_IGUAL",
+  "MAYOR_IGUAL",
+  "IGUAL",
+  "DISTINTO"
   };
 }
 
