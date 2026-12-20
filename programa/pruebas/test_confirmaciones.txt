@@ -1,0 +1,3 @@
+case default switch
+Glob END Int True
+true false
