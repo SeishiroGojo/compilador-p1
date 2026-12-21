@@ -12,7 +12,7 @@ import java.util.ArrayList;
 %line
 %column
 
-// estado para el modo panico
+// Estados exclusivos para recuperacion y comentario multilinea
 %xstate PANICO, COMENTARIO
 
 %{
@@ -33,14 +33,10 @@ import java.util.ArrayList;
   }
 %}
 
-// ---------- macros (Emerson) ----------
-
-DIGITO     = [0-9]
-LETRA      = [a-zA-Z]
-ID         = {LETRA} ({LETRA} | {DIGITO} | "_")*
-
-ENTERO     = {DIGITO}+
-FLOTANTE   = {DIGITO}+ "." {DIGITO}+
+// Formas finales de clase para JFlex. El signo es un operador aparte.
+ID         = [a-zA-Z_] [a-zA-Z0-9_]*
+ENTERO     = 0 | [1-9][0-9]*
+FLOTANTE   = 0\.0 | {ENTERO} \. [0-9]* [1-9]
 
 ESCAPE     = \\ [ntr0\\\'\"]
 CHAR       = \' ( [^\'\\\n\r] | {ESCAPE} ) \'
@@ -50,13 +46,13 @@ STRING     = \" ( [^\"\\\n\r] | {ESCAPE} )* \"
 STRING_ABIERTO = \" ( [^\"\\\n\r] | \\ [^\n\r] )*
 CHAR_VACIO     = \' \'
 CHAR_LARGO     = \' [^\'\\\n\r] [^\'\n\r]+ \'
-NUM_MAL        = {DIGITO}+ "." {DIGITO}+ ( "." {DIGITO}+ )+
-               | {DIGITO}+ "."
-               | "." {DIGITO}+
-ID_MAL         = {DIGITO}+ {LETRA} ( {LETRA} | {DIGITO} | "_" )*
+// Si hay empate, ganan ENTERO y FLOTANTE por aparecer antes en las reglas.
+// Un numero incorrecto mas largo se reporta completo, sin dividirlo.
+NUM_MAL        = [0-9]+ ( \. [0-9]* )* | \. [0-9]+
+ID_MAL         = [0-9]+ {ID}
 
-
-
+FIN_LINEA      = \r\n | [\r\n\u000B\u000C\u0085\u2028\u2029]
+TEXTO_LINEA    = [^\r\n\u000B\u000C\u0085\u2028\u2029]
 
 %%
 
@@ -64,12 +60,12 @@ ID_MAL         = {DIGITO}+ {LETRA} ( {LETRA} | {DIGITO} | "_" )*
 
 // modo panico (Andres): botar lo que queda de la linea y volver a normal
 <PANICO> {
-  [^\r\n]+    { /* nada */ }
-  [\r\n]      { yybegin(YYINITIAL); }
+  {TEXTO_LINEA}+    { /* nada */ }
+  {FIN_LINEA}   { yybegin(YYINITIAL); }
 }
 
 // espacios
-[\u000B\u000C\u0085\u2028\u2029 \t\r\n]+    { /* nada */ }
+[ \t]+ | {FIN_LINEA}    { /* nada */ }
 
 // palabras reservadas (Emerson), van antes del ID
 "glob"      { return token(sym.PR_GLOB); }
@@ -117,7 +113,7 @@ ID_MAL         = {DIGITO}+ {LETRA} ( {LETRA} | {DIGITO} | "_" )*
 {NUM_MAL}        { error("Numero mal formado"); }
 {ID_MAL}         { error("Identificador no puede empezar con digito"); }
 
-"|" [^\r\n]*  { /* comentario de linea */ }
+"|" {TEXTO_LINEA}*  { /* comentario de linea */ }
 "¡" {
   lineaInicio = yyline + 1;
   columnaInicio = yycolumn + 1;
