@@ -3,6 +3,11 @@ import java.nio.file.*;
 import java_cup.runtime.Symbol;
 
 public class Main {
+    /**
+     * Analiza una fuente UTF-8 con BOM opcional y escribe dos reportes UTF-8.
+     * Recibe una sola ruta, distinta de las salidas. Reemplaza los reportes
+     * del directorio actual. Los errores de lectura o escritura se propagan.
+     */
     public static void main(String[] args) throws IOException {
         if (args.length != 1) {
             System.err.println("Uso: java Main <archivo_fuente>");

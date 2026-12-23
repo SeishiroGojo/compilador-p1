@@ -25,6 +25,7 @@ public class sym {
   public static final int PR_SWITCH = 16;
   public static final int DIV = 46;
   public static final int PR_GLOB = 2;
+  public static final int INCREMENTO = 55;
   public static final int SUMA = 43;
   public static final int ASIGNA = 32;
   public static final int PR_MOD = 20;
@@ -33,8 +34,11 @@ public class sym {
   public static final int PR_GIFT = 4;
   public static final int EOF = 0;
   public static final int PR_ELIF = 14;
+  public static final int DIV_ENTERA = 54;
+  public static final int DECREMENTO = 56;
   public static final int LAMBDA = 40;
   public static final int error = 1;
+  public static final int COMA = 53;
   public static final int CORCH_DER = 36;
   public static final int LIT_STRING = 31;
   public static final int PR_LOC = 3;
@@ -112,7 +116,11 @@ public class sym {
   "MENOR_IGUAL",
   "MAYOR_IGUAL",
   "IGUAL",
-  "DISTINTO"
+  "DISTINTO",
+  "COMA",
+  "DIV_ENTERA",
+  "INCREMENTO",
+  "DECREMENTO"
   };
 }
 

@@ -1,5 +1,5 @@
-// scanner.flex - analizador lexico
-// 3 secciones separadas por %%
+// Entrada: Reader con la fuente. Salida: Symbol por lexema y lista de errores.
+// Las posiciones empiezan en 1. Tras un error se descarta el resto de la linea.
 
 import java_cup.runtime.Symbol;
 import java.util.ArrayList;
@@ -113,6 +113,8 @@ TEXTO_LINEA    = [^\r\n\u000B\u000C\u0085\u2028\u2029]
 {NUM_MAL}        { error("Numero mal formado"); }
 {ID_MAL}         { error("Identificador no puede empezar con digito"); }
 
+// Los comentarios no producen tokens. El primer ! cierra el bloque.
+// Si llega EOF antes del cierre, se informa la posicion de apertura.
 "|" {TEXTO_LINEA}*  { /* comentario de linea */ }
 "¡" {
   lineaInicio = yyline + 1;
@@ -130,10 +132,15 @@ TEXTO_LINEA    = [^\r\n\u000B\u000C\u0085\u2028\u2029]
   }
 }
 
-"⊢"   { return token(sym.ASIGNA); }
-"∈"   { return token(sym.PAR_IZQ); }
-"∋"   { return token(sym.PAR_DER); }
-"∫"   { return token(sym.CORCH_IZQ); }
+// Signos literales del anexo. El espaciado separa operadores consecutivos.
+","   { return token(sym.COMA); }
+"//"  { return token(sym.DIV_ENTERA); }
+"++"  { return token(sym.INCREMENTO); }
+"--"  { return token(sym.DECREMENTO); }
+"Ͱ"   { return token(sym.ASIGNA); }
+"є"   { return token(sym.PAR_IZQ); }
+"э"   { return token(sym.PAR_DER); }
+"ʃ"   { return token(sym.CORCH_IZQ); }
 "ʅ"   { return token(sym.CORCH_DER); }
 "¿"   { return token(sym.INTERROGA_IZQ); }
 "?"   { return token(sym.INTERROGA_DER); }
@@ -149,12 +156,8 @@ TEXTO_LINEA    = [^\r\n\u000B\u000C\u0085\u2028\u2029]
 ">"   { return token(sym.MAYOR); }
 "<="   { return token(sym.MENOR_IGUAL); }
 ">="   { return token(sym.MAYOR_IGUAL); }
-"=="   { return token(sym.IGUAL); }
 "!="   { return token(sym.DISTINTO); }
 "="   { return token(sym.IGUAL); }
-"≤"   { return token(sym.MENOR_IGUAL); }
-"≥"   { return token(sym.MAYOR_IGUAL); }
-"≠"   { return token(sym.DISTINTO); }
 
 // cualquier otra cosa es error (Andres), esta siempre de ultima
 [^]         { error("Caracter ilegal"); }
