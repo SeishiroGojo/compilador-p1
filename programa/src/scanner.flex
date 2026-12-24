@@ -88,6 +88,10 @@ TEXTO_LINEA    = [^\r\n\u000B\u000C\u0085\u2028\u2029]
 "pot"       { return token(sym.PR_POT); }
 "mod"       { return token(sym.PR_MOD); }
 
+// case y default (switch)
+"case"      { return token(sym.PR_CASE); }
+"default"   { return token(sym.PR_DEFAULT); }
+
 // TODO: preguntarle al profe los nombres de los tipos y booleanos
 "int"       { return token(sym.PR_INT); }
 "float"     { return token(sym.PR_FLOAT); }

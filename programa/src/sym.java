@@ -6,61 +6,63 @@
 /** CUP generated class containing symbol constants. */
 public class sym {
   /* terminals */
-  public static final int PAR_DER = 34;
-  public static final int DISTINTO = 52;
-  public static final int PR_INT = 21;
-  public static final int MULT = 45;
+  public static final int PAR_DER = 36;
+  public static final int DISTINTO = 54;
+  public static final int PR_INT = 23;
+  public static final int MULT = 47;
   public static final int PR_BREAK = 18;
-  public static final int CORCH_IZQ = 35;
-  public static final int RESTA = 44;
+  public static final int CORCH_IZQ = 37;
+  public static final int RESTA = 46;
   public static final int PR_IF = 13;
-  public static final int SIGMA = 42;
+  public static final int SIGMA = 44;
   public static final int PR_RETURN = 17;
   public static final int PR_GET = 8;
   public static final int PR_ELSE = 15;
-  public static final int PR_FLOAT = 22;
-  public static final int IGUAL = 51;
+  public static final int PR_FLOAT = 24;
+  public static final int IGUAL = 53;
   public static final int PR_NAVIDAD = 5;
-  public static final int INTERROGA_DER = 38;
+  public static final int INTERROGA_DER = 40;
   public static final int PR_SWITCH = 16;
-  public static final int DIV = 46;
+  public static final int DIV = 48;
   public static final int PR_GLOB = 2;
-  public static final int INCREMENTO = 55;
-  public static final int SUMA = 43;
-  public static final int ASIGNA = 32;
+  public static final int INCREMENTO = 57;
+  public static final int SUMA = 45;
+  public static final int ASIGNA = 34;
   public static final int PR_MOD = 20;
-  public static final int ID = 26;
-  public static final int THETA = 41;
+  public static final int ID = 28;
+  public static final int THETA = 43;
   public static final int PR_GIFT = 4;
   public static final int EOF = 0;
   public static final int PR_ELIF = 14;
-  public static final int DIV_ENTERA = 54;
-  public static final int DECREMENTO = 56;
-  public static final int LAMBDA = 40;
+  public static final int DIV_ENTERA = 56;
+  public static final int DECREMENTO = 58;
+  public static final int LAMBDA = 42;
   public static final int error = 1;
-  public static final int COMA = 53;
-  public static final int CORCH_DER = 36;
-  public static final int LIT_STRING = 31;
+  public static final int COMA = 55;
+  public static final int CORCH_DER = 38;
+  public static final int LIT_STRING = 33;
   public static final int PR_LOC = 3;
   public static final int PR_WHEN = 11;
   public static final int PR_SHOW = 7;
-  public static final int MENOR = 47;
-  public static final int PR_STRING = 25;
-  public static final int LIT_CHAR = 30;
-  public static final int PAR_IZQ = 33;
-  public static final int PR_CHAR = 24;
-  public static final int MAYOR = 48;
+  public static final int MENOR = 49;
+  public static final int PR_STRING = 27;
+  public static final int LIT_CHAR = 32;
+  public static final int PAR_IZQ = 35;
+  public static final int PR_CHAR = 26;
+  public static final int MAYOR = 50;
   public static final int PR_END = 12;
-  public static final int LIT_FLOTANTE = 28;
-  public static final int DOBLE_ANGULO = 39;
-  public static final int MAYOR_IGUAL = 50;
-  public static final int LIT_ENTERO = 27;
-  public static final int LIT_BOOL = 29;
+  public static final int PR_CASE = 21;
+  public static final int LIT_FLOTANTE = 30;
+  public static final int DOBLE_ANGULO = 41;
+  public static final int PR_DEFAULT = 22;
+  public static final int MAYOR_IGUAL = 52;
+  public static final int LIT_ENTERO = 29;
+  public static final int LIT_BOOL = 31;
   public static final int PR_COAL = 6;
-  public static final int PR_BOOL = 23;
-  public static final int MENOR_IGUAL = 49;
+  public static final int PR_BOOL = 25;
+  public static final int MENOR_IGUAL = 51;
   public static final int PR_POT = 19;
-  public static final int INTERROGA_IZQ = 37;
+  public static final int INTERROGA_IZQ = 39;
   public static final int PR_EXIT = 10;
   public static final int PR_LOOP = 9;
   public static final String[] terminalNames = new String[] {
@@ -85,6 +87,8 @@ public class sym {
   "PR_BREAK",
   "PR_POT",
   "PR_MOD",
+  "PR_CASE",
+  "PR_DEFAULT",
   "PR_INT",
   "PR_FLOAT",
   "PR_BOOL",
