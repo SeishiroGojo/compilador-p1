@@ -1,7 +1,7 @@
 Compiladores e Intérpretes   
 Verano 2026
 Andrés Ramírez Madrigal - 2024206166
-Emerson Ramírez Pérez -
+Emerson Ramírez Pérez - 2024134035
 Proyecto #1
 24/12/2026
 Estatus: MuyBuena
