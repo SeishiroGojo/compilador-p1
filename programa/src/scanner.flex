@@ -127,6 +127,7 @@ TEXTO_LINEA    = [^\r\n\u000B\u000C\u0085\u2028\u2029]
 }
 <COMENTARIO> {
   [^!]+  { /* incluso saltos de linea */ }
+  "!="   { /* un != dentro del comentario no lo cierra */ }
   "!"    { yybegin(YYINITIAL); }
   <<EOF>> {
     errores.add("Error lexico (Comentario multilinea sin cerrar) en linea "
@@ -161,7 +162,7 @@ TEXTO_LINEA    = [^\r\n\u000B\u000C\u0085\u2028\u2029]
 "<="   { return token(sym.MENOR_IGUAL); }
 ">="   { return token(sym.MAYOR_IGUAL); }
 "!="   { return token(sym.DISTINTO); }
-"="   { return token(sym.IGUAL); }
+"=="   { return token(sym.IGUAL); }
 
 // cualquier otra cosa es error (Andres), esta siempre de ultima
 [^]         { error("Caracter ilegal"); }

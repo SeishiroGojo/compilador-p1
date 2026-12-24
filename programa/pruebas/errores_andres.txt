@@ -1,5 +1,5 @@
 show @ ignorar 99
-loc x ⊢ 7
+loc x Ͱ 7
 ¡ comentario ! # ignorar
 show "válido"
   ¡ sin cierre
