@@ -1,6 +1,7 @@
-Proyecto 1 - Analizador léxico
-Integrantes Git: Andrés Ramírez M y Emerson Ramírez.
-Repositorio: https://github.com/SeishiroGojo/compilador-p1
-Entorno probado: Windows, JDK 21, JFlex 1.9.1 y Java CUP 11b.
-Instrucciones y resultados: doc/info.txt
-Entrada y salidas: UTF-8. Ejecutar desde programa.
+Curso: Compiladores e Interpretes, Grupo 60
+Estudiantes: Andres Ramirez Madrigal, Emerson Ramirez Perez
+Carnes: 2024206166, 2024134035
+Proyecto programado: 1 (Analisis Lexico)
+Fecha de entrega: 25/12/2026
+Estatus de la entrega: MuyBuena
+Verano 2026
