@@ -1,0 +1,5 @@
+glob loc gift navidad coal show get loop exit when end
+if elif else switch case default return break pot mod
+int float bool char string true false
+dato_1 42 0.5 'a' "hola"
+Ͱ є э ʃ ʅ ¿ ? » λ θ Σ , + - * / // ++ -- < > <= >= == !=
